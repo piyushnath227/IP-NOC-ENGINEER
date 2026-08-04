@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Professional offline IP-NOC engineer command reference, ticket workflow, decision diagrams and troubleshooting toolkit.">
+  <title>IP NOC Engineer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container navbar">
+    <a class="brand" href="#top"><span class="brand-mark">IP</span><span>IP NOC Engineer</span></a>
+    <nav>
+      <a href="#workflow">Workflow</a>
+      <a href="#diagram">Diagram</a>
+      <a href="#commands">Commands</a>
+      <a href="#cpe">CPE Verification</a>
+      <a href="#toolkit">IP Toolkit</a>
+    </nav>
+    <button class="menu-btn" onclick="toggleMobileNav()">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="badge">Offline operations handbook</span>
+          <h1>IP NOC<br><span>Engineer</span></h1>
+          <p>A practical, multi-vendor workspace for Rainmaker ticket validation, live-network verification, fault isolation, command lookup and evidence-based escalation.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#workflow">Start ticket workflow</a>
+            <a class="btn" href="#commands">Search commands</a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="terminal-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="terminal">
+            <div><span class="green">noc@core</span>:~$ show ip route vrf CUSTOMER 10.20.30.0/24</div><br>
+            <div><span class="blue">Route:</span> Verify source, next hop and outgoing interface</div>
+            <div><span class="blue">ARP:</span> Resolved entry is evidence—not final proof</div>
+            <div><span class="blue">MAC:</span> No entry does not automatically mean link down</div>
+            <div><span class="blue">Rule:</span> Portal data is a starting point; live device is evidence</div>
+          </div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>4</strong><span>Vendor command families</span></div>
+        <div class="stat"><strong>6</strong><span>Service-specific workflows</span></div>
+        <div class="stat"><strong>20</strong><span>Core ticket-handling stages</span></div>
+        <div class="stat"><strong>100%</strong><span>Offline and locally hosted</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="gold-rule">
+        <div class="icon">!</div>
+        <div><strong>The golden rule</strong><br>Rainmaker information can be stale, incomplete or mapped to the wrong CPE, port, VLAN or IP. Never change or escalate based only on portal data. Cross-check the live device, transaction history, NMS/inventory and field evidence first.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Operational workflow</span><h2>Start with the service—not the command.</h2></div>
+        <p>Select the affected service. The workflow adapts so you do not apply DIA logic to L2VPN, or physical-link assumptions to a routing fault.</p>
+      </div>
+      <div class="workflow-layout">
+        <aside class="controls panel">
+          <label for="workflowType">Service / complaint type</label>
+          <select id="workflowType">
+            <option value="dia">DIA / Public Internet</option>
+            <option value="l3vpn">MPLS L3VPN</option>
+            <option value="l2vpn">EVPL / P2P / L2VPN</option>
+            <option value="bgp">BGP Down or Flapping</option>
+            <option value="speed">Speed / Drops / Errors</option>
+          </select>
+          <h3>Before touching CLI</h3>
+          <ul>
+            <li>Read the full transaction history.</li>
+            <li>Confirm signup, project, site and affected service.</li>
+            <li>Check outage, maintenance and recent activity.</li>
+            <li>Record the fault start time, impact and SLA.</li>
+            <li>Identify primary, secondary and backup paths.</li>
+          </ul>
+        </aside>
+        <div class="panel">
+          <ol id="workflowSteps" class="workflow-steps"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="diagram">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Decision diagram</span><h2>Evidence-driven fault isolation</h2></div>
+        <p>A branching process prevents “port is up” or “ping failed” from becoming unsupported root-cause conclusions.</p>
+      </div>
+      <div class="panel flow-diagram">
+        <div class="flow-row">
+          <div class="flow-box">Ticket received</div><span class="arrow">→</span>
+          <div class="flow-box">Validate customer, service and impact</div><span class="arrow">→</span>
+          <div class="flow-box">Collect Rainmaker data</div><span class="arrow">→</span>
+          <div class="flow-box decision">Live mapping matches?</div>
+        </div>
+        <div class="branch">
+          <div class="branch-card warning">
+            <h4>No — portal mismatch</h4>
+            <p>Find the actual port, VLAN, CPE, PE interface and IP mapping. Document the discrepancy and involve CPM/Provisioning before configuration changes.</p>
+          </div>
+          <div class="branch-card">
+            <h4>Yes — classify the fault</h4>
+            <p>Physical → Layer 2 → Layer 3 → routing/MPLS → QoS/application. Test each layer with the correct VRF, source and endpoint.</p>
+          </div>
+        </div>
+        <div class="flow-row" style="margin-top:20px">
+          <div class="flow-box">Collect exact evidence</div><span class="arrow">→</span>
+          <div class="flow-box">Resolve or escalate with readings</div><span class="arrow">→</span>
+          <div class="flow-box">Re-test live service</div><span class="arrow">→</span>
+          <div class="flow-box">Close after verification</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="commands">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Multi-vendor command center</span><h2>Search by fault, task or command.</h2></div>
+        <p>Commands are read-only references. Exact syntax can vary by model and software release—verify the platform before use.</p>
+      </div>
+      <div class="command-toolbar">
+        <input id="commandSearch" type="search" placeholder="Search: MAC, ARP, optical, VLAN, BGP, logs...">
+        <select id="vendorFilter">
+          <option value="">All vendors</option>
+          <option value="cisco">Cisco IOS / XE</option>
+          <option value="iosxr">Cisco IOS-XR</option>
+          <option value="huawei">Huawei VRP</option>
+          <option value="bdcom">BDCOM</option>
+        </select>
+        <select id="categoryFilter"><option value="">All categories</option></select>
+      </div>
+      <div id="commandCount" class="command-meta"></div>
+      <div id="commandGrid" class="command-grid"></div>
+    </div>
+  </section>
+
+  <section id="cpe">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">CPE verification</span><h2>When Rainmaker is wrong</h2></div>
+        <p>Use multiple independent evidence sources. A single MAC, ARP entry or failed ping is not enough to identify a CPE or prove it is down.</p>
+      </div>
+      <div class="grid-3">
+        <article class="info-card"><div class="icon">L1</div><h3>Physical and traffic</h3><p>Port state, optics, speed/duplex, packet counters, MAC learning and error growth.</p></article>
+        <article class="info-card"><div class="icon">ID</div><h3>Device identity</h3><p>LLDP/CDP hostname, model, chassis MAC and management IP—when discovery is enabled.</p></article>
+        <article class="info-card"><div class="icon">L3</div><h3>Reachability</h3><p>Route, fresh ARP, sourced ping and management/NMS status inside the correct VRF.</p></article>
+        <article class="info-card"><div class="icon">SN</div><h3>Inventory proof</h3><p>Serial number, configuration backup, SNMP sysDescr, installation report and acceptance record.</p></article>
+        <article class="info-card"><div class="icon">POC</div><h3>Field confirmation</h3><p>On-site POC, field engineer, device photograph, cable labels and active LEDs.</p></article>
+        <article class="info-card"><div class="icon">RM</div><h3>Correct the record</h3><p>Document the evidence and ask the responsible CPM/Provisioning owner to update the source record.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Interpretation guardrails</span><h2>Do not overstate the evidence.</h2></div>
+      </div>
+      <div class="checklist">
+        <div class="check-group"><h3 class="bad">Avoid</h3><ul>
+          <li>“No MAC confirms link down.”</li>
+          <li>“Ping failed, therefore CPE is down.”</li>
+          <li>“Port up means service is working.”</li>
+          <li>“LLDP is empty, so no CPE is installed.”</li>
+          <li>Using one universal optical threshold.</li>
+        </ul></div>
+        <div class="check-group"><h3 class="good">Use</h3><ul>
+          <li>No MAC may mean idle traffic, wrong VLAN, standby path or L2 issue.</li>
+          <li>Ping failure may be ICMP policy, source/VRF or return-route related.</li>
+          <li>Verify counters, VLAN, MAC, ARP and service state.</li>
+          <li>Absence of discovery does not prove absence of equipment.</li>
+          <li>Compare optics against the installed transceiver’s own thresholds.</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="toolkit">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">IP toolkit</span><h2>IPv4 subnet calculator</h2></div>
+        <p>Useful for checking network IP, mask, usable range and broadcast before running route, ARP or ping tests.</p>
+      </div>
+      <div class="subnet-grid">
+        <div class="panel">
+          <div class="form-row">
+            <div><label for="ipInput">IPv4 address</label><input id="ipInput" value="192.168.10.14"></div>
+            <div><label for="cidrInput">CIDR</label><input id="cidrInput" type="number" min="0" max="32" value="29"></div>
+          </div>
+          <button class="btn primary" style="margin-top:12px" onclick="calculateSubnet()">Calculate subnet</button>
+        </div>
+        <div class="panel">
+          <div id="subnetOutput" class="subnet-output"><span class="command-meta">Enter an address and select Calculate subnet.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Ticket remark template</span><h2>Write evidence, not assumptions.</h2></div>
+      </div>
+      <div class="remark-box"><code>Signup / Project:
+Customer / Site:
+Service type:
+Reported issue and start time:
+Rainmaker mapping:
+Live device mapping:
+Interface status / optics / errors:
+VLAN / VRF / PE interface:
+MAC / ARP / routing / BGP findings:
+Primary-secondary path status:
+Rainmaker discrepancy (if any):
+Conclusion supported by evidence:
+Action taken / escalation required:
+Post-action verification:</code></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">IP NOC Engineer • Local offline reference • Always follow organizational authorization, change-control and escalation policy.</div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
